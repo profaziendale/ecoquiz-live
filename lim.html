@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economia Aziendale · Il primo anno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:30px/1.4 "Nunito",system-ui,sans-serif;color:#1b1340;background:#1a0449;background:radial-gradient(circle at 20% 0,#46178f,#1a0449 70%)}
+h1,h2,h3,.mont,button{font-family:"Montserrat","Nunito",system-ui,sans-serif}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1))}
+.slide{position:absolute;inset:0;padding:70px 90px 110px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s,transform .45s;transform:translateX(40px)}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-40px)}
+.tag{font:800 22px "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px}
+h1{font-size:92px;line-height:1.02;margin:0;color:#fff;font-weight:900}
+h2{font-size:60px;margin:0 0 30px;color:#fff;font-weight:900;line-height:1.08}
+h3{font-size:34px;margin:0 0 8px;font-weight:800}
+p{margin:0}
+.lead{color:#e4dcff;font-size:34px}
+.card{background:#fff;border-radius:26px;padding:28px 32px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.grid{display:grid;gap:26px}
+.c0{--c:#e21b3c}.c1{--c:#1368ce}.c2{--c:#b78500}.c3{--c:#26890c}.c4{--c:#7c3aed}.c5{--c:#0e7490}
+.bar-top{border-top:12px solid var(--c)}
+.ico{font-size:60px;line-height:1}
+.hl{background:linear-gradient(transparent 58%,#fde68a 58%);font-weight:800}
+.step{opacity:0;transform:translateY(24px);transition:opacity .4s,transform .4s}
+.step.vis{opacity:1;transform:none}
+/* navigazione */
+.nav{position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;align-items:center;gap:18px;padding:0 40px;z-index:5}
+.nav button{border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:26px;padding:12px 26px;cursor:pointer}
+.nav button:hover{background:rgba(255,255,255,.26)}
+.nav .go{background:#fbbf24;color:#1b1340}
+.prog{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#fbbf24;transition:width .4s}
+.cnt{color:#d4c8ff;font:700 22px "Montserrat",sans-serif;min-width:80px;text-align:right}
+/* copertina */
+.cover{justify-content:center;align-items:flex-start}
+.cover .logo{width:300px;background:#fff;border-radius:28px;padding:22px 26px;margin-bottom:40px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.cover .logo img{display:block;width:100%}
+.pill{display:inline-block;background:#fbbf24;color:#1b1340;border-radius:99px;padding:8px 26px;font:800 26px "Montserrat",sans-serif;margin-top:34px}
+.float{position:absolute;font-size:110px;opacity:.9;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-22px) rotate(6deg)}}
+/* mappa */
+.tile{cursor:pointer;transition:transform .2s}
+.tile:hover{transform:translateY(-6px)}
+.tile .ico{margin-bottom:14px}
+.tile p{font-size:26px;color:#4b4370}
+/* catena bisogno */
+.chain{display:flex;align-items:stretch;gap:20px}
+.chain .card{flex:1;text-align:center;padding:36px 20px}
+.chain .ico{font-size:96px;margin-bottom:12px}
+.arrow{align-self:center;font:900 70px "Montserrat";color:#fbbf24}
+.lab{font:800 22px "Montserrat";letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+/* definizione */
+.def{font-size:44px;line-height:1.35;padding:40px 48px}
+.el{display:flex;gap:18px;align-items:center;padding:22px 26px}
+.el .ico{font-size:54px}
+.el p{font-size:24px;color:#4b4370}
+.vert .el{flex-direction:column;align-items:flex-start;gap:8px}.vert .el p{font-size:26px}
+/* flip card */
+.flip{perspective:1200px;height:250px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.flip .f{background:#fff}
+.flip .f b{font:800 32px "Montserrat"}
+.flip .f small{color:#6b5a9e;font-size:20px;margin-top:6px}
+.flip .b{background:var(--c);color:#fff;transform:rotateY(180deg)}
+.flip .b b{font:900 30px "Montserrat";margin-bottom:6px}
+.flip .b span{font-size:26px;line-height:1.3}
+.legend{display:flex;gap:16px;margin-top:22px;color:#e4dcff;font-size:22px}
+.legend span{background:rgba(255,255,255,.12);border-radius:99px;padding:6px 18px}
+/* utile */
+.bars{display:flex;align-items:flex-end;gap:24px;height:190px;margin-top:10px}
+.bars div{flex:1;border-radius:12px 12px 0 0;color:#fff;font:800 22px "Montserrat";display:flex;align-items:flex-start;justify-content:center;padding-top:8px;transition:height .8s}
+/* fattura */
+.inv{background:#fff;border-radius:22px;padding:26px 30px;font-size:23px;box-shadow:0 10px 0 rgba(0,0,0,.25);width:900px;position:relative}
+.inv .z{position:relative;border-radius:10px;padding:6px 10px;margin:-6px -10px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.inv .z:hover{background:#f3f0fb}
+.inv .z.sel{background:#fef3c7;box-shadow:0 0 0 4px #fbbf24}
+.num{position:absolute;left:-46px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#5b21b6;color:#fff;font:800 20px "Montserrat";display:grid;place-items:center}
+.inv .z.sel .num{background:#e21b3c}
+.inv table{width:100%;border-collapse:collapse}
+.inv td,.inv th{padding:5px 6px;text-align:right}
+.inv th{font:800 17px "Montserrat";color:#6b5a9e;border-bottom:2px solid #e5e1f2}
+.inv td:first-child,.inv th:first-child{text-align:left}
+.inv .tot{font:900 26px "Montserrat";color:#1b1340}
+.inv .hd{display:flex;justify-content:space-between;gap:20px}
+.inv .ft{display:grid;grid-template-columns:1fr 210px;row-gap:4px;width:470px;margin-left:auto}
+.inv .ft div:nth-child(even){text-align:right;font-weight:800}
+.expl{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.expl h3{font-size:40px;color:#5b21b6}
+.expl p{font-size:28px}
+/* calcolo passo passo */
+.calc{font:700 36px "Montserrat";display:grid;grid-template-columns:380px 1fr 260px;row-gap:16px;align-items:center}
+.calc .op{color:#6b5a9e;font:600 28px "Nunito"}
+.calc .v{text-align:right}
+.calc .tt{color:#15803d;font-size:46px}
+/* matematica */
+.math{padding:24px 26px}
+.math h3{color:var(--c)}
+.math p{font-size:24px;color:#4b4370}
+.math .ex{margin-top:10px;font:700 22px "Montserrat";color:#1b1340;background:#f3f0fb;border-radius:12px;padding:8px 12px}
+/* calcolatore */
+.ctl{display:flex;flex-direction:column;gap:20px}
+.ctl label{display:block;font:800 24px "Montserrat";margin-bottom:6px}
+.ctl label b{float:right;color:#5b21b6}
+input[type=range]{width:100%;accent-color:#5b21b6;height:30px}
+.iva{display:flex;gap:12px}
+.iva button{flex:1;border:3px solid #cfc6ea;background:#fff;border-radius:14px;padding:10px;font-weight:800;font-size:24px;cursor:pointer;color:#3b2a78}
+.iva button.sel{background:#5b21b6;border-color:#5b21b6;color:#fff}
+.out{display:grid;grid-template-columns:1fr auto;row-gap:14px;column-gap:30px;font-size:32px;align-content:center}
+.out div:nth-child(even){text-align:right;font:800 34px "Montserrat"}
+.out .big{font:900 54px "Montserrat"!important;color:#15803d}
+.out hr{grid-column:1/3;border:0;border-top:3px dashed #e5e1f2;margin:4px 0;width:100%}
+.cta{display:inline-block;background:#15803d;color:#fff;text-decoration:none;font:900 38px "Montserrat";padding:24px 46px;border-radius:22px;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.hint{position:absolute;right:40px;top:28px;color:#bfb2ff;font-size:20px}
+</style></head>
+<body>
+<div class="stage" id="stage">
+
+<!-- 1 COPERTINA -->
+<section class="slide cover">
+  <div class="logo"><img src="logo.svg" alt="Logo IS Ivan Piana"></div>
+  <div class="tag">Mi oriento facendo · Laboratori in movimento</div>
+  <h1>Economia Aziendale</h1>
+  <p class="lead" style="font-size:46px;margin-top:10px;color:#fff">Che cosa si studia al primo anno?</p>
+  <span class="pill">Premi → per iniziare</span>
+  <div class="float" style="right:150px;top:120px">🏢</div>
+  <div class="float" style="right:330px;top:360px;animation-delay:-1.5s">🧾</div>
+  <div class="float" style="right:110px;top:560px;animation-delay:-3s">🧮</div>
+</section>
+
+<!-- 2 MAPPA -->
+<section class="slide">
+  <div class="tag">La mappa del primo anno</div>
+  <h2>Quattro grandi temi</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);flex:1">
+    <div class="card bar-top c0 tile step" data-go="bisogni"><div class="ico">🎯</div><h3>Bisogni e beni</h3><p>Perché esistono le aziende? Per soddisfare i bisogni delle persone.</p></div>
+    <div class="card bar-top c1 tile step" data-go="azienda"><div class="ico">🏢</div><h3>L'azienda</h3><p>Che cos'è, come funziona, quali tipi esistono.</p></div>
+    <div class="card bar-top c2 tile step" data-go="fattura"><div class="ico">🧾</div><h3>Compravendita e fattura</h3><p>Come si vende, come si documenta, come si calcola l'IVA.</p></div>
+    <div class="card bar-top c3 tile step" data-go="matematica"><div class="ico">🧮</div><h3>Gli strumenti di calcolo</h3><p>Percentuali, proporzioni, riparti: la matematica che serve davvero.</p></div>
+  </div>
+  <p class="lead step" style="margin-top:28px">👆 Tocca un tema per andarci subito, oppure prosegui con la freccia.</p>
+</section>
+
+<!-- 3 BISOGNI -->
+<section class="slide" data-id="bisogni">
+  <div class="tag">Si parte da qui</div>
+  <h2>Dal bisogno all'azienda</h2>
+  <div class="chain">
+    <div class="card bar-top c0 step"><div class="ico">😋</div><div class="lab">Bisogno</div><h3>«Ho fame!»</h3><p style="font-size:24px;color:#4b4370">Una sensazione di mancanza che vogliamo eliminare</p></div>
+    <div class="arrow step">→</div>
+    <div class="card bar-top c2 step"><div class="ico">🍕</div><div class="lab">Bene</div><h3>Una pizza</h3><p style="font-size:24px;color:#4b4370">Ciò che soddisfa il bisogno (o un servizio, come un taglio di capelli)</p></div>
+    <div class="arrow step">→</div>
+    <div class="card bar-top c1 step"><div class="ico">🏪</div><div class="lab">Azienda</div><h3>La pizzeria</h3><p style="font-size:24px;color:#4b4370">Chi produce il bene e lo vende</p></div>
+  </div>
+  <p class="lead step" style="margin-top:40px;font-size:36px;color:#fff">💡 L'Economia aziendale studia <span style="color:#fbbf24;font-weight:800">come le aziende soddisfano i bisogni</span> delle persone.</p>
+</section>
+
+<!-- 4 DEFINIZIONE AZIENDA -->
+<section class="slide" data-id="azienda">
+  <div class="tag">L'azienda</div>
+  <h2>Che cos'è un'azienda?</h2>
+  <div class="card def step">L'azienda è un'<span class="hl">organizzazione</span> di <span class="hl">persone</span> e di <span class="hl">beni</span> che svolge un'<span class="hl">attività economica</span> per <span class="hl">soddisfare dei bisogni</span>.</div>
+  <div class="grid vert" style="grid-template-columns:repeat(4,1fr);margin-top:30px">
+    <div class="card el bar-top c0 step"><div class="ico">👩‍🔧</div><div><h3>Persone</h3><p>chi decide e chi lavora</p></div></div>
+    <div class="card el bar-top c1 step"><div class="ico">🏭</div><div><h3>Beni</h3><p>locali, macchinari, denaro</p></div></div>
+    <div class="card el bar-top c2 step"><div class="ico">🧩</div><div><h3>Organizzazione</h3><p>chi fa che cosa, e quando</p></div></div>
+    <div class="card el bar-top c3 step"><div class="ico">🎯</div><div><h3>Scopo</h3><p>produrre o erogare per soddisfare bisogni</p></div></div>
+  </div>
+</section>
+
+<!-- 5 ESEMPI -->
+<section class="slide">
+  <div class="tag">Gioco · Che azienda è?</div>
+  <h2>Tocca una carta e scopri</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="flip c3"><div class="in"><div class="f"><div class="ico">🌾</div><b>Azienda agricola</b><small>coltiva e alleva</small></div><div class="b"><b>Produzione</b><span>Settore <u>primario</u>: ricava i beni dalla natura e li vende</span></div></div></div>
+    <div class="flip c3"><div class="in"><div class="f"><div class="ico">🚲</div><b>Fabbrica di biciclette</b><small>trasforma materie prime</small></div><div class="b"><b>Produzione</b><span>Settore <u>secondario</u> (industria): trasforma i materiali in prodotti</span></div></div></div>
+    <div class="flip c3"><div class="in"><div class="f"><div class="ico">🛒</div><b>Supermercato</b><small>compra e rivende</small></div><div class="b"><b>Produzione</b><span>Settore <u>terziario</u> (commercio): porta i prodotti vicino a chi li usa</span></div></div></div>
+    <div class="flip c3"><div class="in"><div class="f"><div class="ico">🍕</div><b>Pizzeria</b><small>prepara e serve</small></div><div class="b"><b>Produzione</b><span>Settore <u>terziario</u> (servizi): vende per ottenere un guadagno</span></div></div></div>
+    <div class="flip c4"><div class="in"><div class="f"><div class="ico">🏛️</div><b>Il Comune</b><small>scuole, strade, servizi</small></div><div class="b"><b>Erogazione</b><span>Ente pubblico: soddisfa bisogni di tutti, <u>senza scopo di lucro</u></span></div></div></div>
+    <div class="flip c4"><div class="in"><div class="f"><div class="ico">👨‍👩‍👧</div><b>La tua famiglia</b><small>sì, anche lei!</small></div><div class="b"><b>Erogazione</b><span>Usa il reddito per soddisfare i bisogni di chi ne fa parte</span></div></div></div>
+  </div>
+  <div class="legend"><span>🟢 <b>Produzione</b>: vende per guadagnare</span><span>🟣 <b>Erogazione</b>: soddisfa direttamente i bisogni</span></div>
+</section>
+
+<!-- 6 COSA SI STUDIA DELL'AZIENDA -->
+<section class="slide">
+  <div class="tag">L'azienda</div>
+  <h2>Che cosa impariamo sull'azienda</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr 1.25fr;flex:1">
+    <div class="card bar-top c0 step"><div class="ico">💡</div><h3>Come nasce</h3><p style="font-size:24px;color:#4b4370">Un'idea, il denaro per partire, le persone giuste.</p></div>
+    <div class="card bar-top c1 step"><div class="ico">🧑‍🤝‍🧑</div><h3>Come si organizza</h3><p style="font-size:24px;color:#4b4370">Chi comanda, chi produce, chi vende.</p></div>
+    <div class="card bar-top c2 step"><div class="ico">🤝</div><h3>Con chi parla</h3><p style="font-size:24px;color:#4b4370">Clienti, fornitori, banche, Stato.</p></div>
+    <div class="card bar-top c3 step" id="utileCard"><div class="ico">📈</div><h3>Se guadagna</h3>
+      <p style="font-size:24px;color:#4b4370"><b>Ricavi − Costi = Utile</b></p>
+      <div class="bars"><div id="bR" style="background:#1368ce;height:0">80 €</div><div id="bC" style="background:#e21b3c;height:0">30 €</div><div id="bU" style="background:#15803d;height:0">50 €</div></div>
+      <div style="display:flex;gap:24px;font:800 18px Montserrat;color:#6b5a9e;margin-top:6px"><span style="flex:1;text-align:center">Ricavi</span><span style="flex:1;text-align:center">Costi</span><span style="flex:1;text-align:center">Utile</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 FATTURA A COSA SERVE -->
+<section class="slide" data-id="fattura">
+  <div class="tag">La fattura</div>
+  <h2>A che cosa serve la fattura?</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card el bar-top c0 step"><div class="ico">✅</div><div><h3>Prova la vendita</h3><p>Dimostra che cosa è stato venduto, a chi, quando e a che prezzo.</p></div></div>
+    <div class="card el bar-top c1 step"><div class="ico">💶</div><div><h3>Dice quanto pagare</h3><p>Il cliente sa esattamente l'importo da pagare e la scadenza.</p></div></div>
+    <div class="card el bar-top c2 step"><div class="ico">🏛️</div><div><h3>Calcola l'IVA</h3><p>L'imposta che il venditore incassa dal cliente e versa allo Stato.</p></div></div>
+    <div class="card el bar-top c3 step"><div class="ico">📚</div><div><h3>Entra nei conti</h3><p>Serve all'azienda per tenere la contabilità in ordine.</p></div></div>
+  </div>
+  <p class="lead step" style="margin-top:30px;color:#fff">📲 Oggi la fattura è <span style="color:#fbbf24;font-weight:800">elettronica</span>: viaggia online attraverso il Sistema di Interscambio dell'Agenzia delle Entrate.</p>
+</section>
+
+<!-- 8 ANATOMIA DELLA FATTURA -->
+<section class="slide">
+  <div class="tag">La fattura · Com'è fatta</div>
+  <h2 style="margin-bottom:22px">Tocca i numeri e scopri le parti</h2>
+  <div style="display:flex;gap:60px;align-items:flex-start;padding-left:46px">
+    <div class="inv" id="inv">
+      <div class="hd">
+        <div class="z" data-z="0"><span class="num">1</span><b class="mont" style="font-size:24px">Sport Lago srl</b><br>Via del Porto 1, Lovere (BG)<br>P. IVA 01234567890</div>
+        <div class="z" data-z="2" style="text-align:right"><span class="num" style="left:auto;right:-46px">3</span><b class="mont" style="font-size:26px">FATTURA n. 125</b><br>del 14/12/2026</div>
+      </div>
+      <div class="z" data-z="1" style="margin-top:14px;margin-bottom:12px"><span class="num">2</span>Spett.le <b>Polisportiva Sebino</b> · Via Roma 10, Pisogne (BS) · P. IVA 09876543210</div>
+      <div class="z" data-z="3"><span class="num">4</span>
+        <table><tr><th>Descrizione</th><th>Quantità</th><th>Prezzo unitario</th><th>Importo</th></tr>
+        <tr><td>Palloni da pallavolo</td><td>10</td><td>€ 25,00</td><td>€ 250,00</td></tr></table>
+      </div>
+      <div class="ft" style="margin-top:12px">
+        <div class="z" data-z="4" style="grid-column:1/3;display:grid;grid-template-columns:1fr 210px"><span class="num">5</span><div>Sconto 10%</div><div style="text-align:right;font-weight:800">− € 25,00</div></div>
+        <div class="z" data-z="5" style="grid-column:1/3;display:grid;grid-template-columns:1fr 210px"><span class="num">6</span><div>Imponibile</div><div style="text-align:right;font-weight:800">€ 225,00</div></div>
+        <div class="z" data-z="6" style="grid-column:1/3;display:grid;grid-template-columns:1fr 210px"><span class="num">7</span><div>IVA 22%</div><div style="text-align:right;font-weight:800">€ 49,50</div></div>
+        <div class="z tot" data-z="7" style="grid-column:1/3;display:grid;grid-template-columns:1fr 210px;border-top:3px solid #1b1340;margin-top:6px;padding-top:8px"><span class="num">8</span><div>Totale fattura</div><div style="text-align:right">€ 274,50</div></div>
+      </div>
+    </div>
+    <div class="card expl" id="expl" style="min-height:520px"><h3>👈 Scegli un numero</h3><p>Ogni parte della fattura ha un compito preciso.</p></div>
+  </div>
+</section>
+
+<!-- 9 COME SI STUDIA: CALCOLO PASSO PASSO -->
+<section class="slide">
+  <div class="tag">La fattura · Come si studia</div>
+  <h2>Il calcolo, un passo alla volta</h2>
+  <div class="card" style="padding:40px 56px">
+    <div class="calc">
+      <div class="step">Importo</div><div class="op step">quantità × prezzo = 10 × 25,00</div><div class="v step">€ 250,00</div>
+      <div class="step">− Sconto 10%</div><div class="op step">250,00 × 10 : 100</div><div class="v step" style="color:#e21b3c">− € 25,00</div>
+      <div class="step">= Imponibile</div><div class="op step">250,00 − 25,00</div><div class="v step">€ 225,00</div>
+      <div class="step">+ IVA 22%</div><div class="op step">225,00 × 22 : 100</div><div class="v step" style="color:#1368ce">+ € 49,50</div>
+      <div class="step tt">= Totale</div><div class="op step">225,00 + 49,50</div><div class="v step tt">€ 274,50</div>
+    </div>
+  </div>
+  <div class="grid step" style="grid-template-columns:repeat(4,1fr);margin-top:28px;gap:18px">
+    <div class="card" style="padding:16px 20px;font-size:24px">📖 <b>Leggo</b> il documento</div>
+    <div class="card" style="padding:16px 20px;font-size:24px">🧮 <b>Calcolo</b> gli importi</div>
+    <div class="card" style="padding:16px 20px;font-size:24px">💻 <b>Compilo</b> anche al computer</div>
+    <div class="card" style="padding:16px 20px;font-size:24px">🔍 <b>Controllo</b> i risultati</div>
+  </div>
+</section>
+
+<!-- 10 MATEMATICA -->
+<section class="slide" data-id="matematica">
+  <div class="tag">Gli strumenti di calcolo</div>
+  <h2>Senza matematica… niente economia!</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:22px">
+    <div class="card math bar-top c0 step"><h3>% Percentuali</h3><p>Sconti, IVA, aumenti di prezzo.</p><div class="ex">20% di € 50 = € 10</div></div>
+    <div class="card math bar-top c1 step"><h3>∷ Proporzioni</h3><p>Se 3 kg costano € 6, quanto costano 5 kg?</p><div class="ex">3 : 6 = 5 : x → x = € 10</div></div>
+    <div class="card math bar-top c2 step"><h3>÷ Riparti</h3><p>Dividere un guadagno o una spesa in parti giuste.</p><div class="ex">€ 90 tra 2 soci (1 a 2) → 30 e 60</div></div>
+    <div class="card math bar-top c3 step"><h3>↑ Sopra cento</h3><p>Dal prezzo senza IVA al prezzo con IVA.</p><div class="ex">€ 100 + IVA 22% = € 122</div></div>
+    <div class="card math bar-top c4 step"><h3>↓ Sotto cento</h3><p>Dal prezzo scontato al prezzo pieno.</p><div class="ex">€ 80 dopo sconto 20% → era € 100</div></div>
+    <div class="card math bar-top c5 step"><h3>≈ Arrotondamenti</h3><p>Euro e centesimi: due decimali, sempre!</p><div class="ex">€ 12,345 → € 12,35</div></div>
+  </div>
+  <p class="lead step" style="margin-top:24px;color:#fff">⭐ Chi conosce bene questi strumenti <span style="color:#fbbf24;font-weight:800">capisce subito i conti di un'azienda</span>… e non si fa ingannare dagli sconti!</p>
+</section>
+
+<!-- 11 CALCOLATORE -->
+<section class="slide">
+  <div class="tag">Prova tu · Laboratorio</div>
+  <h2>Costruisci la tua fattura</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;flex:1">
+    <div class="card ctl">
+      <div><label>Quantità <b id="lq"></b></label><input type="range" id="q" min="1" max="20" value="10"></div>
+      <div><label>Prezzo unitario <b id="lp"></b></label><input type="range" id="p" min="5" max="100" step="5" value="25"></div>
+      <div><label>Sconto <b id="ls"></b></label><input type="range" id="s" min="0" max="30" step="5" value="10"></div>
+      <div><label>Aliquota IVA</label><div class="iva"><button data-iva="4">4%</button><button data-iva="10">10%</button><button data-iva="22" class="sel">22%</button></div></div>
+    </div>
+    <div class="card out">
+      <div>Importo</div><div id="oI"></div>
+      <div>− Sconto</div><div id="oS" style="color:#e21b3c"></div>
+      <div>Imponibile</div><div id="oB"></div>
+      <div>+ IVA</div><div id="oV" style="color:#1368ce"></div>
+      <hr>
+      <div class="mont" style="font-weight:900;font-size:40px;align-self:center">Totale</div><div id="oT" class="big"></div>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:20px">🎲 Sfida: chi trova per primo i valori che danno un totale tra € 300 e € 310?</p>
+</section>
+
+<!-- 12 CHIUSURA -->
+<section class="slide cover">
+  <div class="tag">E adesso…</div>
+  <h1>Tocca a voi!</h1>
+  <p class="lead" style="font-size:40px;margin:22px 0 46px;color:#fff;max-width:1100px">Al primo anno imparerete a <span style="color:#fbbf24;font-weight:800">ragionare come un imprenditore</span>: capire le aziende, leggere i documenti, fare i conti giusti.</p>
+  <a class="cta" href="index.html">🎮 Gioca a EcoQuiz Live</a>
+  <div class="float" style="right:160px;top:170px">🚀</div>
+  <div class="float" style="right:340px;top:470px;animation-delay:-2s">🏆</div>
+</section>
+
+<div class="hint">← → per muoverti · F schermo intero</div>
+<div class="nav"><button id="bPrev">←</button><button class="go" id="bNext">Avanti →</button><div class="prog"><i id="pr"></i></div><div class="cnt" id="cnt"></div><button id="bFull" title="Schermo intero">⛶</button></div>
+</div>
+
+<script>
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+const fit=()=>{const k=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('stage').style.setProperty('--k',k)};
+addEventListener('resize',fit);fit();
+function show(n,back){
+  n=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('prev',i<n)});
+  const st=S[n].querySelectorAll('.step');
+  st.forEach(e=>e.classList.toggle('vis',!!back));
+  cur=n;document.getElementById('pr').style.width=(n/(S.length-1)*100)+'%';
+  document.getElementById('cnt').textContent=(n+1)+' / '+S.length;
+  if(S[n].querySelector('#utileCard'))bars(back);
+}
+function bars(on){[['bR',180],['bC',68],['bU',113]].forEach(([id,h])=>document.getElementById(id).style.height=(on?h:0)+'px')}
+function next(){
+  const hid=S[cur].querySelector('.step:not(.vis)');
+  if(hid){hid.classList.add('vis');if(hid.id==='utileCard')setTimeout(()=>bars(true),300);return}
+  if(cur<S.length-1)show(cur+1);
+}
+function prev(){if(cur>0)show(cur-1,true)}
+document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;
+const full=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.getElementById('bFull').onclick=full;
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='f'||e.key==='F')full();
+});
+/* mappa: salto ai temi */
+document.querySelectorAll('[data-go]').forEach(t=>t.onclick=()=>{const i=S.findIndex(s=>s.dataset.id===t.dataset.go);if(i>=0)show(i)});
+/* carte */
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open'));
+/* fattura */
+const Z=[
+ ['1 · Il venditore','Chi vende e quindi emette la fattura (il <b>cedente</b>): nome, indirizzo e <b>Partita IVA</b>, il "codice" che identifica l\'impresa.'],
+ ['2 · Il cliente','Chi compra (il <b>cessionario</b>). Anche il cliente è indicato con i suoi dati e la Partita IVA.'],
+ ['3 · Numero e data','Ogni fattura ha un <b>numero progressivo</b> e una <b>data</b>: così non si confonde con nessun\'altra.'],
+ ['4 · Che cosa si vende','Descrizione, <b>quantità</b> e <b>prezzo unitario</b>.<br>Importo = 10 × € 25,00 = <b>€ 250,00</b>'],
+ ['5 · Lo sconto','Una riduzione del prezzo, in percentuale.<br>10% di € 250,00 = <b>€ 25,00</b>'],
+ ['6 · L\'imponibile','La base su cui si calcola l\'IVA: importo meno sconto.<br>250,00 − 25,00 = <b>€ 225,00</b>'],
+ ['7 · L\'IVA','L\'<b>Imposta sul Valore Aggiunto</b>: il venditore la incassa e la versa allo Stato.<br>22% di € 225,00 = <b>€ 49,50</b>'],
+ ['8 · Il totale','Quanto il cliente deve pagare: imponibile + IVA.<br>225,00 + 49,50 = <b>€ 274,50</b>']];
+document.querySelectorAll('#inv .z').forEach(z=>z.onclick=()=>{
+  document.querySelectorAll('#inv .z').forEach(o=>o.classList.toggle('sel',o===z));
+  const [t,d]=Z[+z.dataset.z];document.getElementById('expl').innerHTML='<h3>'+t+'</h3><p>'+d+'</p>';
+});
+/* calcolatore */
+const eur=v=>'€ '+v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const r2=v=>Math.round(v*100+1e-9)/100;let iva=22;
+function calc(){
+  const q=+document.getElementById('q').value,p=+document.getElementById('p').value,s=+document.getElementById('s').value;
+  document.getElementById('lq').textContent=q;document.getElementById('lp').textContent=eur(p);document.getElementById('ls').textContent=s+'%';
+  const I=r2(q*p),Sc=r2(I*s/100),B=r2(I-Sc),V=r2(B*iva/100),T=r2(B+V);
+  document.getElementById('oI').textContent=eur(I);document.getElementById('oS').textContent='− '+eur(Sc);
+  document.getElementById('oB').textContent=eur(B);document.getElementById('oV').textContent='+ '+eur(V)+' ('+iva+'%)';
+  document.getElementById('oT').textContent=eur(T);
+}
+['q','p','s'].forEach(id=>document.getElementById(id).oninput=calc);
+document.querySelectorAll('[data-iva]').forEach(b=>b.onclick=()=>{iva=+b.dataset.iva;document.querySelectorAll('[data-iva]').forEach(o=>o.classList.toggle('sel',o===b));calc()});
+calc();show(0);
+</script>
+</body></html>
